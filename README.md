@@ -6,7 +6,6 @@ and log interpretation, root-cause analysis, and solution recommendation (IRS).
 ## Model
 
 - Student repository: [GreatGoose/LADistill-270M](https://huggingface.co/GreatGoose/LADistill-270M).
-- **The Hugging Face repository is currently a placeholder. Model weights have not been uploaded.**
 - Student initialization: [google/gemma-3-270m-it](https://huggingface.co/google/gemma-3-270m-it).
 - The final student uses full-parameter training, not a LoRA adapter.
 - Teacher initialization: [google/gemma-3-4b-it](https://huggingface.co/google/gemma-3-4b-it),
@@ -17,9 +16,6 @@ and log interpretation, root-cause analysis, and solution recommendation (IRS).
 
 The OKD application uses teacher-to-student KL for the student, and a weighted
 student-to-teacher KL plus reference-answer cross-entropy for the online teacher.
-The OKD method is credited to its original authors:
-[Exploring and Enhancing the Transfer of Distribution in Knowledge Distillation for Autoregressive Language Models](https://arxiv.org/abs/2409.12512).
-Our implementation applies this existing method to the log tasks; it is not the authors' code.
 
 ## Contents
 
@@ -105,7 +101,6 @@ python log_dataset/gemma3_okd_alpha_03/scripts/evaluate_student.py \
 BF16, greedy generation, and adaptive batches. Output limits are 128 tokens for
 parsing, 8 for anomaly detection, and 1,024 for IRS; prompts are not truncated.
 The published path arguments are packaging adaptations of the original evaluator.
-It cannot download model weights until they are added to the HF placeholder.
 
 Score an existing prediction file without generating new responses:
 
