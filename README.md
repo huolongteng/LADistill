@@ -17,6 +17,10 @@ and log interpretation, root-cause analysis, and solution recommendation (IRS).
 The OKD application uses teacher-to-student KL for the student, and a weighted
 student-to-teacher KL plus reference-answer cross-entropy for the online teacher.
 
+The OKD method is credited to its original authors:
+[Exploring and Enhancing the Transfer of Distribution in Knowledge Distillation for Autoregressive Language Models](https://arxiv.org/abs/2409.12512).
+Our implementation applies this existing method to the log tasks; it is not the authors' code.
+
 ## Contents
 
 Only project-authored scripts and essential configurations are included:
