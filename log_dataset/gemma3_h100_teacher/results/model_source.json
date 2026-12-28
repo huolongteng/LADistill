@@ -1,0 +1,5 @@
+{
+  "repo": "google/gemma-3-4b-it",
+  "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+  "local_path": "log_dataset/gemma3_h100_teacher/results/models/gemma-3-4b-it"
+}

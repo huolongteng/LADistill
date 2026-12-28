@@ -1,0 +1,1 @@
+{"logs": {"file_name": "train_balanced.jsonl", "formatting": "alpaca", "columns": {"prompt": "instruction", "query": "input", "response": "output"}}}

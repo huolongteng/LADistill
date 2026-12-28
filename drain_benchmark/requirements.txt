@@ -1,0 +1,7 @@
+numpy==2.2.6
+pandas==2.3.3
+python-dateutil==4.0.0
+pytz==2026.6
+regex==2025.11.3
+tzdata==2026.6
+deap==1.4.3

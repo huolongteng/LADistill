@@ -1,0 +1,30 @@
+{
+  "method": "OKD adaptation based on arXiv:2409.12512v1 eq16/17 algorithm1",
+  "teacher_start": "existing Gemma3 4B + frozen trained log LoRA; NF4 BF16",
+  "new_teacher_adapter": {
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "r": 32,
+    "alpha": 64,
+    "dropout": 0,
+    "initial_delta_zero": true
+  },
+  "student_start": "original Gemma3 270M IT, full parameter updates",
+  "student_loss": "T^2 KL(stopgrad(teacher)||student)",
+  "teacher_loss": "0.3 T^2 KL(stopgrad(student)||teacher) + 0.7 CE",
+  "temperature": 2,
+  "student_lr": 2e-05,
+  "teacher_lr": 1e-05,
+  "epochs": 3,
+  "effective_batch": 8,
+  "micro_batch": 1,
+  "accumulation": 8,
+  "data_unchanged": true,
+  "on_policy_generation": false,
+  "teacher_feedback_and_student_targets": "same pre-update distributions, independent gradient targets; optimizer updates both after backward",
+  "implementation": "LLaMA-Factory workflow + custom trainer; additive q/v LoRA preserves frozen old adapter; not claimed author code",
+  "training_data_sha256": "fb0fbd42d4b7c3ea6777b97aff045f7f4c95c8e0aa127fe5611818bc3b8629a2",
+  "feedback_alpha": 0.3
+}
